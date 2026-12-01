@@ -258,6 +258,9 @@
                         </div>
                     </div>
 
+                    <!-- Import Soal Panel -->
+                    @include('guru.partials.soal-import-panel')
+
                     <!-- Soal Container -->
                     <div class="space-y-4 pt-2">
                         <div class="flex items-center justify-between border-b pb-2">
@@ -269,32 +272,7 @@
 
                         <div id="soalList" class="space-y-4">
                             <!-- Soal Default 1 -->
-                            <div class="soal-item border border-gray-200 rounded-xl p-4 bg-gray-50 space-y-3" data-index="0">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-xs font-bold text-gray-700 soal-number">Soal 1</span>
-                                    <select name="questions[0][type]" onchange="toggleSoalType(this)" class="text-xs border rounded-lg px-2 py-1 bg-white">
-                                        <option value="mc">Pilihan Ganda</option>
-                                        <option value="essay">Esai</option>
-                                    </select>
-                                </div>
-                                <textarea name="questions[0][question]" required rows="2" placeholder="Tuliskan teks pertanyaan di sini..."
-                                          class="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm focus:ring-indigo-500 focus:border-indigo-500"></textarea>
-
-                                <div class="mc-options space-y-2">
-                                    <p class="text-[11px] text-gray-500">Pilihan Jawaban (A, B, C, D):</p>
-                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                        <input type="text" name="questions[0][options][]" placeholder="Pilihan A" class="text-xs px-3 py-2 rounded-lg border border-gray-300">
-                                        <input type="text" name="questions[0][options][]" placeholder="Pilihan B" class="text-xs px-3 py-2 rounded-lg border border-gray-300">
-                                        <input type="text" name="questions[0][options][]" placeholder="Pilihan C" class="text-xs px-3 py-2 rounded-lg border border-gray-300">
-                                        <input type="text" name="questions[0][options][]" placeholder="Pilihan D" class="text-xs px-3 py-2 rounded-lg border border-gray-300">
-                                    </div>
-                                    <div>
-                                        <label class="block text-[11px] font-semibold text-emerald-700 mb-0.5">Kunci Jawaban Benar (Ketik sama persis dengan salah satu opsi):</label>
-                                        <input type="text" name="questions[0][correct_answer]" placeholder="Salin jawaban yang benar di sini"
-                                               class="text-xs px-3 py-2 rounded-lg border border-emerald-300 bg-emerald-50/50 w-full">
-                                    </div>
-                                </div>
-                            </div>
+                            @include('guru.partials.soal-starter-card')
                         </div>
                     </div>
 
@@ -331,8 +309,12 @@
                                     </div>
                                     <h4 class="font-bold text-gray-900 text-lg mb-2">{{ $u->title }}</h4>
                                 </div>
-                                <div class="mt-4 pt-3 border-t border-gray-100 text-xs text-gray-500 flex items-center justify-between">
+                                <div class="mt-4 pt-3 border-t border-gray-100 text-xs text-gray-500 flex items-center justify-between gap-2">
                                     <span>Sudah selesai: <strong>{{ $u->hasil_count }} siswa</strong></span>
+                                    <a href="{{ route('guru.ujian.show', $u->id) }}"
+                                       class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 hover:underline">
+                                        Kelola & Import Soal &rarr;
+                                    </a>
                                 </div>
                             </div>
                         @endforeach
@@ -443,57 +425,6 @@ function toggleMateriInputs(type) {
         linkDiv.classList.add('hidden');
     }
 }
-
-function toggleSoalType(select) {
-    var parent = select.closest('.soal-item');
-    var mcDiv = parent.querySelector('.mc-options');
-    if (mcDiv) {
-        if (select.value === 'mc') {
-            mcDiv.classList.remove('hidden');
-        } else {
-            mcDiv.classList.add('hidden');
-        }
-    }
-}
-
-var soalCount = 1;
-function tambahSoal() {
-    var container = document.getElementById('soalList');
-    var idx = soalCount++;
-    var html = `
-        <div class="soal-item border border-gray-200 rounded-xl p-4 bg-gray-50 space-y-3" data-index="${idx}">
-            <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-gray-700 soal-number">Soal ${idx + 1}</span>
-                <div class="flex items-center space-x-2">
-                    <select name="questions[${idx}][type]" onchange="toggleSoalType(this)" class="text-xs border rounded-lg px-2 py-1 bg-white">
-                        <option value="mc">Pilihan Ganda</option>
-                        <option value="essay">Esai</option>
-                    </select>
-                    <button type="button" onclick="this.closest('.soal-item').remove()" class="text-rose-600 hover:text-rose-800 text-xs font-semibold px-2 py-1">
-                        Hapus
-                    </button>
-                </div>
-            </div>
-            <textarea name="questions[${idx}][question]" required rows="2" placeholder="Tuliskan teks pertanyaan di sini..."
-                      class="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm focus:ring-indigo-500 focus:border-indigo-500"></textarea>
-
-            <div class="mc-options space-y-2">
-                <p class="text-[11px] text-gray-500">Pilihan Jawaban (A, B, C, D):</p>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    <input type="text" name="questions[${idx}][options][]" placeholder="Pilihan A" class="text-xs px-3 py-2 rounded-lg border border-gray-300">
-                    <input type="text" name="questions[${idx}][options][]" placeholder="Pilihan B" class="text-xs px-3 py-2 rounded-lg border border-gray-300">
-                    <input type="text" name="questions[${idx}][options][]" placeholder="Pilihan C" class="text-xs px-3 py-2 rounded-lg border border-gray-300">
-                    <input type="text" name="questions[${idx}][options][]" placeholder="Pilihan D" class="text-xs px-3 py-2 rounded-lg border border-gray-300">
-                </div>
-                <div>
-                    <label class="block text-[11px] font-semibold text-emerald-700 mb-0.5">Kunci Jawaban Benar (Ketik sama persis dengan salah satu opsi):</label>
-                    <input type="text" name="questions[${idx}][correct_answer]" placeholder="Salin jawaban yang benar di sini"
-                           class="text-xs px-3 py-2 rounded-lg border border-emerald-300 bg-emerald-50/50 w-full">
-                </div>
-            </div>
-        </div>
-    `;
-    container.insertAdjacentHTML('beforeend', html);
-}
 </script>
+@include('guru.partials.soal-builder-scripts')
 @endpush

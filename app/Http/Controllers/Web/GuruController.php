@@ -7,13 +7,19 @@ use App\Models\Assignment;
 use App\Models\HasilUjian;
 use App\Models\Material;
 use App\Models\Rombel;
+use App\Models\SoalUjian;
 use App\Models\Submission;
 use App\Models\Ujian;
+use App\Services\SoalImport\SoalImportService;
+use App\Services\SoalImport\SpreadsheetSoalParser;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use InvalidArgumentException;
 
 class GuruController extends Controller
 {
@@ -100,7 +106,7 @@ class GuruController extends Controller
 
         $students = $rombel->students()->orderBy('name')->with([
             'submissions' => fn ($q) => $q->whereIn('assignment_id', $tugasList->pluck('id')),
-            'hasilUjian'  => fn ($q) => $q->whereIn('ujian_id', $ujianList->pluck('id')),
+            'hasilUjian' => fn ($q) => $q->whereIn('ujian_id', $ujianList->pluck('id')),
         ])->get();
 
         $activeTab = $request->query('tab', 'materi');
@@ -223,24 +229,141 @@ class GuruController extends Controller
                 'duration_minutes' => $data['duration_minutes'],
             ]);
 
-            foreach ($data['questions'] as $q) {
-                // filter empty options if mc
-                $options = null;
-                if ($q['type'] === 'mc' && !empty($q['options'])) {
-                    $options = array_values(array_filter($q['options'], fn ($o) => trim($o) !== ''));
-                }
-
-                $ujian->soal()->create([
-                    'question' => $q['question'],
-                    'type' => $q['type'],
-                    'options' => $options,
-                    'correct_answer' => $q['type'] === 'mc' ? ($q['correct_answer'] ?? null) : null,
-                ]);
-            }
+            $this->createSoalForUjian($ujian, $data['questions']);
         });
 
         return redirect()->route('guru.rombel.show', ['rombel' => $rombel->id, 'tab' => 'cbt'])
             ->with('success', 'Ujian CBT baru berhasil dibuat.');
+    }
+
+    public function showUjian(Ujian $ujian)
+    {
+        abort_unless($ujian->rombel->teacher_id === Auth::id(), 403);
+
+        $ujian->load(['rombel', 'soal'])->loadCount('hasil');
+
+        return view('guru.ujian', compact('ujian'));
+    }
+
+    public function storeSoalUjian(Ujian $ujian, Request $request)
+    {
+        abort_unless($ujian->rombel->teacher_id === Auth::id(), 403);
+
+        $data = $request->validate([
+            'questions' => 'required|array|min:1',
+            'questions.*.question' => 'required|string',
+            'questions.*.type' => 'required|in:mc,essay',
+            'questions.*.options' => 'nullable|array',
+            'questions.*.correct_answer' => 'nullable|string',
+        ]);
+
+        DB::transaction(function () use ($ujian, $data) {
+            $this->createSoalForUjian($ujian, $data['questions']);
+        });
+
+        $count = count($data['questions']);
+
+        return redirect()->route('guru.ujian.show', $ujian->id)
+            ->with('success', "{$count} butir soal berhasil ditambahkan ke ujian.");
+    }
+
+    public function destroySoal(SoalUjian $soal)
+    {
+        abort_unless($soal->ujian->rombel->teacher_id === Auth::id(), 403);
+
+        $ujianId = $soal->ujian_id;
+        $soal->delete();
+
+        return redirect()->route('guru.ujian.show', $ujianId)
+            ->with('success', 'Soal berhasil dihapus.');
+    }
+
+    public function previewImportSoal(Request $request, SoalImportService $importService): JsonResponse
+    {
+        $data = $request->validate([
+            'source' => 'required|in:pdf,spreadsheet,gform',
+            'file' => 'required_if:source,pdf,spreadsheet|nullable|file|max:20480',
+            'gform_url' => 'required_if:source,gform|nullable|string|max:1000',
+        ]);
+
+        $file = $request->file('file');
+        if ($data['source'] === 'pdf' && $file) {
+            $ext = strtolower($file->getClientOriginalExtension());
+            if ($ext !== 'pdf') {
+                return response()->json([
+                    'message' => 'File harus berformat PDF (.pdf).',
+                ], 422);
+            }
+        }
+
+        if ($data['source'] === 'spreadsheet' && $file) {
+            $ext = strtolower($file->getClientOriginalExtension());
+            if (! in_array($ext, ['xlsx', 'csv', 'tsv', 'txt', 'ods', 'xls'], true)) {
+                return response()->json([
+                    'message' => 'Format spreadsheet harus berupa .xlsx, .csv, .tsv, atau .ods.',
+                ], 422);
+            }
+        }
+
+        try {
+            $result = $importService->import(
+                $data['source'],
+                $file,
+                $data['gform_url'] ?? null,
+            );
+        } catch (InvalidArgumentException $e) {
+            return response()->json([
+                'message' => $e->getMessage(),
+            ], 422);
+        }
+
+        return response()->json([
+            'title' => $result['title'],
+            'questions' => $result['questions'],
+            'warnings' => $result['warnings'],
+        ]);
+    }
+
+    public function downloadSoalTemplate(SpreadsheetSoalParser $parser): Response
+    {
+        $binary = $parser->generateXlsxTemplate();
+
+        return response($binary, 200, [
+            'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'Content-Disposition' => 'attachment; filename="template-import-soal.xlsx"',
+            'Cache-Control' => 'no-store, no-cache',
+        ]);
+    }
+
+    /**
+     * @param  array<int, array{question: string, type: string, options?: array<int, string>|null, correct_answer?: string|null}>  $questions
+     */
+    private function createSoalForUjian(Ujian $ujian, array $questions): void
+    {
+        foreach ($questions as $q) {
+            $options = null;
+            if ($q['type'] === 'mc' && ! empty($q['options'])) {
+                $options = array_values(array_filter(
+                    array_map(static fn ($o): string => trim((string) $o), $q['options']),
+                    static fn (string $o): bool => $o !== ''
+                ));
+            }
+
+            $correctAnswer = null;
+            if ($q['type'] === 'mc') {
+                $correctAnswer = SoalImportService::resolveAnswerKey(
+                    $q['correct_answer'] ?? null,
+                    $options ?? []
+                );
+            }
+
+            $ujian->soal()->create([
+                'question' => trim((string) $q['question']),
+                'type' => $q['type'],
+                'options' => $options,
+                'correct_answer' => $correctAnswer,
+            ]);
+        }
     }
 
     public function exportNilai(Rombel $rombel)
@@ -252,10 +375,10 @@ class GuruController extends Controller
 
         $siswa = $rombel->students()->orderBy('name')->with([
             'submissions' => fn ($q) => $q->whereIn('assignment_id', $tugas->pluck('id')),
-            'hasilUjian'  => fn ($q) => $q->whereIn('ujian_id', $ujian->pluck('id')),
+            'hasilUjian' => fn ($q) => $q->whereIn('ujian_id', $ujian->pluck('id')),
         ])->get();
 
-        $filename = 'rekap-nilai-' . Str::slug($rombel->name) . '-' . date('Y-m-d') . '.csv';
+        $filename = 'rekap-nilai-'.Str::slug($rombel->name).'-'.date('Y-m-d').'.csv';
 
         $headers = [
             'Content-Type' => 'text/csv; charset=UTF-8',
@@ -268,10 +391,10 @@ class GuruController extends Controller
 
             $columns = ['No', 'Nama Siswa', 'Email'];
             foreach ($tugas as $t) {
-                $columns[] = 'Tugas: ' . $t->title;
+                $columns[] = 'Tugas: '.$t->title;
             }
             foreach ($ujian as $u) {
-                $columns[] = 'Ujian: ' . $u->title;
+                $columns[] = 'Ujian: '.$u->title;
             }
             fputcsv($file, $columns);
 

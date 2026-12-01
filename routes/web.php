@@ -11,6 +11,7 @@ Route::get('/', function () {
     if (Auth::check()) {
         return redirect(Auth::user()->role === 'guru' ? '/guru' : '/siswa');
     }
+
     return redirect('/login');
 });
 
@@ -44,6 +45,11 @@ Route::middleware('auth')->group(function () {
 
         // CBT / Ujian
         Route::post('/rombel/{rombel}/ujian', [GuruController::class, 'storeUjian'])->name('ujian.store');
+        Route::get('/ujian/{ujian}', [GuruController::class, 'showUjian'])->name('ujian.show');
+        Route::post('/ujian/{ujian}/soal', [GuruController::class, 'storeSoalUjian'])->name('ujian.soal.store');
+        Route::delete('/soal/{soal}', [GuruController::class, 'destroySoal'])->name('soal.destroy');
+        Route::post('/soal/import-preview', [GuruController::class, 'previewImportSoal'])->name('soal.import-preview');
+        Route::get('/soal/template-spreadsheet', [GuruController::class, 'downloadSoalTemplate'])->name('soal.template');
 
         // Rekap Nilai CSV
         Route::get('/rombel/{rombel}/export-nilai', [GuruController::class, 'exportNilai'])->name('rombel.export-nilai');

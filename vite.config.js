@@ -1,7 +1,14 @@
 import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import laravel from 'laravel-vite-plugin'
 
 export default defineConfig({
-  plugins: [react()],
-  server: { port: 5173 },
+    plugins: [
+        laravel({
+            input: ['resources/css/app.css'],
+            refresh: true,
+        }),
+    ],
+    server: {
+        port: 5173,
+    },
 })

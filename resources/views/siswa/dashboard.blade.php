@@ -7,7 +7,7 @@
     <!-- Header banner -->
     <div class="bg-gradient-to-r from-emerald-600 to-teal-600 rounded-2xl p-6 text-white shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-            <h1 class="text-2xl font-bold">Halo, {{ Auth::user()->name }}! 🎓</h1>
+            <h1 class="text-2xl font-bold">Halo, {{ Auth::user()->name }}!</h1>
             <p class="text-emerald-100 text-sm mt-1">Selamat datang di ruang pembelajaran dan asesmen CBT PIPAS.</p>
         </div>
         <div class="bg-white/10 backdrop-blur-md rounded-xl px-4 py-2 text-center text-xs text-emerald-100">
@@ -19,7 +19,7 @@
     <!-- Join Rombel Form -->
     <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
         <h2 class="text-base font-semibold text-gray-900 mb-2 flex items-center space-x-2">
-            <span>🔑</span>
+            <span aria-hidden="true">&bull;</span>
             <span>Gabung ke Kelas / Rombel Baru</span>
         </h2>
         <p class="text-xs text-gray-500 mb-4">Masukkan kode unik rombel 6-karakter yang diberikan oleh guru PIPAS Anda.</p>

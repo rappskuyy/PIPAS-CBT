@@ -7,7 +7,7 @@
     <!-- Header banner -->
     <div class="bg-gradient-to-r from-indigo-700 to-indigo-600 rounded-2xl p-6 text-white shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-            <h1 class="text-2xl font-bold">Halo, {{ Auth::user()->name }}! 👨‍🏫</h1>
+            <h1 class="text-2xl font-bold">Halo, {{ Auth::user()->name }}!</h1>
             <p class="text-indigo-100 text-sm mt-1">Kelola rombel belajar, materi PIPAS, tugas, ujian CBT, dan rekap penilaian di sini.</p>
         </div>
         <div class="bg-white/10 backdrop-blur-md rounded-xl px-4 py-2 text-center text-xs text-indigo-100">
@@ -19,7 +19,7 @@
     <!-- Buat Rombel Form -->
     <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
         <h2 class="text-base font-semibold text-gray-900 mb-3 flex items-center space-x-2">
-            <span>➕</span>
+            <span aria-hidden="true">+</span>
             <span>Buat Rombel / Kelas Baru</span>
         </h2>
         <form method="POST" action="{{ route('guru.rombel.store') }}" class="flex flex-col sm:flex-row gap-3">
@@ -61,10 +61,10 @@
                             </div>
                             <h3 class="font-bold text-gray-900 text-lg mb-2">{{ $r->name }}</h3>
                             <div class="grid grid-cols-2 gap-2 text-xs text-gray-600 my-4 bg-gray-50 p-3 rounded-xl border border-gray-100">
-                                <div>👥 <strong>{{ $r->students_count }}</strong> Siswa</div>
-                                <div>📚 <strong>{{ $r->materials_count }}</strong> Materi</div>
-                                <div>📝 <strong>{{ $r->assignments_count }}</strong> Tugas</div>
-                                <div>⏱️ <strong>{{ $r->ujian_count }}</strong> Ujian CBT</div>
+                                <div><strong>{{ $r->students_count }}</strong> Siswa</div>
+                                <div><strong>{{ $r->materials_count }}</strong> Materi</div>
+                                <div><strong>{{ $r->assignments_count }}</strong> Tugas</div>
+                                <div><strong>{{ $r->ujian_count }}</strong> Ujian CBT</div>
                             </div>
                         </div>
                         <a href="{{ route('guru.rombel.show', $r->id) }}"
@@ -82,7 +82,7 @@
         <!-- Antrean Tugas -->
         <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
             <h2 class="text-base font-bold text-gray-900 mb-4 flex items-center justify-between">
-                <span>📑 Antrean Penilaian Tugas</span>
+                <span>Antrean Penilaian Tugas</span>
                 <span class="text-xs text-indigo-600 font-normal">Perlu dinilai</span>
             </h2>
             @if ($antreanTugas->isEmpty())
@@ -121,7 +121,7 @@
         <!-- Aktivitas Ujian CBT -->
         <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
             <h2 class="text-base font-bold text-gray-900 mb-4 flex items-center justify-between">
-                <span>⏱️ Aktivitas CBT Terbaru</span>
+                <span>Aktivitas CBT Terbaru</span>
                 <span class="text-xs text-gray-500 font-normal">Hasil ujian siswa</span>
             </h2>
             @if ($aktivitasUjian->isEmpty())

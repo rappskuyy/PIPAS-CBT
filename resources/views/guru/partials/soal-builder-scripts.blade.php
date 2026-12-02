@@ -323,7 +323,7 @@ async function executeImportSoal() {
 
         var messages = ['Berhasil mengimpor ' + questions.length + ' butir soal ke daftar.'];
         var warnings = Array.isArray(payload.warnings) ? payload.warnings : [];
-        warnings.forEach(function (w) { messages.push('⚠️ ' + w); });
+        warnings.forEach(function (w) { messages.push('! ' + w); });
 
         showImportFeedback(warnings.length > 0 ? 'warning' : 'success', messages);
     } catch (err) {

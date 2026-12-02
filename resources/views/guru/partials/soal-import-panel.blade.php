@@ -2,7 +2,7 @@
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
             <h3 class="text-sm font-bold text-indigo-950 flex items-center space-x-1.5">
-                <span>📥</span>
+                <span aria-hidden="true">&#8595;</span>
                 <span>Import Soal Otomatis</span>
             </h3>
             <p class="text-xs text-indigo-800/80 mt-0.5">
@@ -11,7 +11,7 @@
         </div>
         <a href="{{ route('guru.soal.template') }}"
            class="inline-flex items-center space-x-1.5 text-xs font-semibold text-indigo-700 bg-white hover:bg-indigo-100 border border-indigo-200 px-3 py-1.5 rounded-lg transition self-start sm:self-center">
-            <span>⬇️</span>
+            <span aria-hidden="true">&#8595;</span>
             <span>Unduh Template Excel (.xlsx)</span>
         </a>
     </div>
@@ -20,15 +20,15 @@
     <div class="flex flex-wrap gap-2" role="tablist">
         <button type="button" onclick="switchImportSource('pdf')" id="importTab-pdf"
                 class="import-tab px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-indigo-600 text-white border-indigo-600">
-            📄 Dari PDF
+            Dari PDF
         </button>
         <button type="button" onclick="switchImportSource('spreadsheet')" id="importTab-spreadsheet"
                 class="import-tab px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-white text-gray-700 border-gray-300 hover:bg-gray-50">
-            📊 Dari Spreadsheet
+            Dari Spreadsheet
         </button>
         <button type="button" onclick="switchImportSource('gform')" id="importTab-gform"
                 class="import-tab px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-white text-gray-700 border-gray-300 hover:bg-gray-50">
-            📝 Dari Google Form
+            Dari Google Form
         </button>
     </div>
 

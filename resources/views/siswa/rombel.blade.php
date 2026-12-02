@@ -27,15 +27,15 @@
     <div class="border-b border-gray-200 flex space-x-6 overflow-x-auto text-sm font-medium">
         <a href="{{ route('siswa.rombel.show', ['rombel' => $rombel->id, 'tab' => 'materi']) }}"
            class="py-3 px-1 border-b-2 transition whitespace-nowrap {{ $activeTab === 'materi' ? 'border-emerald-600 text-emerald-600 font-semibold' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300' }}">
-            📚 Materi Pembelajaran ({{ $materials->count() }})
+            Materi Pembelajaran ({{ $materials->count() }})
         </a>
         <a href="{{ route('siswa.rombel.show', ['rombel' => $rombel->id, 'tab' => 'tugas']) }}"
            class="py-3 px-1 border-b-2 transition whitespace-nowrap {{ $activeTab === 'tugas' ? 'border-emerald-600 text-emerald-600 font-semibold' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300' }}">
-            📝 Tugas & Pengumpulan ({{ $assignments->count() }})
+            Tugas & Pengumpulan ({{ $assignments->count() }})
         </a>
         <a href="{{ route('siswa.rombel.show', ['rombel' => $rombel->id, 'tab' => 'cbt']) }}"
            class="py-3 px-1 border-b-2 transition whitespace-nowrap {{ $activeTab === 'cbt' ? 'border-emerald-600 text-emerald-600 font-semibold' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300' }}">
-            ⏱️ Ujian CBT ({{ $ujian->count() }})
+            Ujian CBT ({{ $ujian->count() }})
         </a>
     </div>
 
@@ -69,13 +69,13 @@
                                     @if ($m->type === 'link')
                                         <a href="{{ $m->file_path }}" target="_blank" rel="noopener noreferrer"
                                            class="inline-flex items-center space-x-1.5 bg-sky-600 hover:bg-sky-700 text-white text-xs font-medium px-4 py-2 rounded-xl transition shadow-sm">
-                                            <span>🔗</span>
+                                            <span aria-hidden="true">&#8599;</span>
                                             <span>Buka Tautan Luar</span>
                                         </a>
                                     @else
                                         <a href="{{ asset('storage/' . $m->file_path) }}" target="_blank"
                                            class="inline-flex items-center space-x-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium px-4 py-2 rounded-xl transition shadow-sm">
-                                            <span>📄</span>
+                                            <span aria-hidden="true">&#8250;</span>
                                             <span>Buka Dokumen</span>
                                         </a>
                                     @endif
@@ -110,7 +110,7 @@
                                     <p class="text-sm text-gray-600 mt-1 line-clamp-2">{{ $a->description }}</p>
                                 @endif
                                 <div class="flex flex-wrap items-center gap-3 text-xs text-gray-500 mt-3">
-                                    <span>⏰ Batas Waktu: <strong class="{{ $isLateDeadline ? 'text-rose-600' : 'text-gray-800' }}">{{ $a->deadline ? $a->deadline->translatedFormat('d F Y, H:i') : '-' }}</strong></span>
+                                    <span>Batas Waktu: <strong class="{{ $isLateDeadline ? 'text-rose-600' : 'text-gray-800' }}">{{ $a->deadline ? $a->deadline->translatedFormat('d F Y, H:i') : '-' }}</strong></span>
                                     <span>&bull;</span>
                                     @if ($sub)
                                         <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold {{ $sub->status === 'late' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800' }}">
@@ -161,7 +161,7 @@
                             <div>
                                 <div class="flex items-center justify-between mb-2">
                                     <span class="px-2.5 py-0.5 rounded text-xs font-semibold bg-emerald-50 text-emerald-700">
-                                        ⏱️ {{ $u->duration_minutes }} Menit
+                                        {{ $u->duration_minutes }} Menit
                                     </span>
                                     <span class="text-xs text-gray-500">
                                         {{ $u->soal_count }} Butir Soal

@@ -20,7 +20,7 @@
 
     <!-- Exam Warning Banner -->
     <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-800 flex items-center space-x-2">
-        <span>⚠️</span>
+        <span aria-hidden="true">!</span>
         <span>Perhatian: Jangan berpindah tab atau meminimalkan browser saat ujian sedang berlangsung! Sistem mencatat perpindahan jendela.</span>
     </div>
 

@@ -23,7 +23,7 @@
                 <h1 class="text-2xl font-bold text-gray-900 mt-1">{{ $assignment->title }}</h1>
             </div>
             <div class="text-xs text-gray-500 bg-gray-50 px-3 py-2 rounded-xl border border-gray-100">
-                ⏰ Deadline: <strong class="text-gray-800">{{ $assignment->deadline ? $assignment->deadline->translatedFormat('d F Y, H:i') : '-' }}</strong>
+                Deadline: <strong class="text-gray-800">{{ $assignment->deadline ? $assignment->deadline->translatedFormat('d F Y, H:i') : '-' }}</strong>
             </div>
         </div>
 
@@ -37,7 +37,7 @@
             <div class="mt-3">
                 <a href="{{ asset('storage/' . $assignment->attachment_path) }}" target="_blank"
                    class="inline-flex items-center space-x-1.5 text-xs text-indigo-600 hover:text-indigo-800 font-semibold bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg transition">
-                    <span>📎</span>
+                    <span aria-hidden="true">&#8250;</span>
                     <span>Unduh File Lampiran Tugas Guru</span>
                 </a>
             </div>
@@ -83,7 +83,7 @@
                             <div class="mb-3">
                                 <a href="{{ asset('storage/' . $s->file_path) }}" target="_blank"
                                    class="inline-flex items-center space-x-1.5 text-xs text-indigo-600 hover:text-indigo-800 font-semibold bg-white border border-gray-200 hover:border-indigo-300 px-3 py-1.5 rounded-lg shadow-2xs transition">
-                                    <span>📄</span>
+                                    <span aria-hidden="true">&#8250;</span>
                                     <span>Buka / Unduh File Jawaban Siswa</span>
                                 </a>
                             </div>

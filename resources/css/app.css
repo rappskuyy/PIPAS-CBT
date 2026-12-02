@@ -1,3 +1,25 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ===== Landing page PIPAS SPACE ===== */
+@layer components {
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity .7s ease, transform .7s ease; transition-delay: var(--d, 0s); }
+  .reveal.is-visible { opacity: 1; transform: none; }
+  .nav-link { position: relative; }
+  .nav-link::after { content: ''; position: absolute; left: 0; bottom: -4px; height: 2px; width: 100%; background: #2F80ED; transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
+  .nav-link:hover::after { transform: scaleX(1); }
+  .squiggle path { stroke-dasharray: 400; stroke-dashoffset: 400; }
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-full bg-primary-500 px-6 py-3 font-semibold text-white shadow-btn transition hover:-translate-y-0.5 hover:bg-primary-600 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary-100; }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-full border border-line bg-white px-6 py-3 font-semibold text-primary-500 transition hover:-translate-y-0.5 hover:shadow-card focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary-100; }
+  .card-soft { @apply rounded-3xl border border-line bg-white p-6 shadow-card transition duration-300 hover:-translate-y-1.5 hover:shadow-cardHover; }
+  .pill { @apply inline-block rounded-full bg-primary-100 px-4 py-1.5 text-xs font-semibold text-primary-500; }
+  .wave-bottom { clip-path: ellipse(75% 100% at 50% 0%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+  .squiggle path { stroke-dashoffset: 0; }
+}
+html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 80px; }

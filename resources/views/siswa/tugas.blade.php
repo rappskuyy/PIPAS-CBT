@@ -26,7 +26,7 @@
                 $isLateDeadline = now()->gt($assignment->deadline);
             @endphp
             <div class="text-xs {{ $isLateDeadline ? 'bg-rose-50 text-rose-700 border-rose-100' : 'bg-gray-50 text-gray-600 border-gray-200' }} px-3.5 py-2 rounded-xl border">
-                <span>⏰ Batas Waktu: </span>
+                <span>Batas Waktu: </span>
                 <strong class="font-bold">{{ $assignment->deadline ? $assignment->deadline->translatedFormat('d F Y, H:i') : '-' }}</strong>
                 @if ($isLateDeadline)
                     <span class="block text-[10px] text-rose-500 font-semibold">(Telah melewati batas waktu)</span>
@@ -44,7 +44,7 @@
             <div class="mt-4 pt-4 border-t border-gray-100">
                 <a href="{{ asset('storage/' . $assignment->attachment_path) }}" target="_blank"
                    class="inline-flex items-center space-x-1.5 text-xs text-emerald-700 hover:text-emerald-900 font-semibold bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-lg transition">
-                    <span>📎</span>
+                    <span aria-hidden="true">&#8250;</span>
                     <span>Unduh Lembar Kerja Guru</span>
                 </a>
             </div>
@@ -102,7 +102,7 @@
 
         @if ($submission && $submission->grade !== null)
             <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 text-center text-xs text-gray-500">
-                🔒 Tugas ini telah dinilai oleh guru dan tidak dapat dikumpulkan ulang.
+                Tugas ini telah dinilai oleh guru dan tidak dapat dikumpulkan ulang.
             </div>
         @else
             <form method="POST" action="{{ route('siswa.tugas.kumpul', $assignment->id) }}" enctype="multipart/form-data" class="space-y-4">

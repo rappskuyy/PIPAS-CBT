@@ -6,14 +6,14 @@ use App\Http\Controllers\Web\SiswaController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
-// Redirect root ke dashboard sesuai role atau login
+// Root: pengguna login diarahkan ke dashboard, tamu melihat landing page
 Route::get('/', function () {
     if (Auth::check()) {
         return redirect(Auth::user()->role === 'guru' ? '/guru' : '/siswa');
     }
 
-    return redirect('/login');
-});
+    return view('landing');
+})->name('home');
 
 // Guest Authentication Routes
 Route::middleware('guest')->group(function () {

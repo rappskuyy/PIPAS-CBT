@@ -33,19 +33,19 @@
     <div class="border-b border-gray-200 flex space-x-6 overflow-x-auto text-sm font-medium">
         <a href="{{ route('guru.rombel.show', ['rombel' => $rombel->id, 'tab' => 'materi']) }}"
            class="py-3 px-1 border-b-2 transition whitespace-nowrap {{ $activeTab === 'materi' ? 'border-indigo-600 text-indigo-600 font-semibold' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300' }}">
-            📚 Materi ({{ $materials->count() }})
+            Materi ({{ $materials->count() }})
         </a>
         <a href="{{ route('guru.rombel.show', ['rombel' => $rombel->id, 'tab' => 'tugas']) }}"
            class="py-3 px-1 border-b-2 transition whitespace-nowrap {{ $activeTab === 'tugas' ? 'border-indigo-600 text-indigo-600 font-semibold' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300' }}">
-            📝 Tugas ({{ $assignments->count() }})
+            Tugas ({{ $assignments->count() }})
         </a>
         <a href="{{ route('guru.rombel.show', ['rombel' => $rombel->id, 'tab' => 'cbt']) }}"
            class="py-3 px-1 border-b-2 transition whitespace-nowrap {{ $activeTab === 'cbt' ? 'border-indigo-600 text-indigo-600 font-semibold' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300' }}">
-            ⏱️ Ujian CBT ({{ $ujian->count() }})
+            Ujian CBT ({{ $ujian->count() }})
         </a>
         <a href="{{ route('guru.rombel.show', ['rombel' => $rombel->id, 'tab' => 'nilai']) }}"
            class="py-3 px-1 border-b-2 transition whitespace-nowrap {{ $activeTab === 'nilai' ? 'border-indigo-600 text-indigo-600 font-semibold' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300' }}">
-            📊 Rekap Nilai Siswa ({{ $students->count() }})
+            Rekap Nilai Siswa ({{ $students->count() }})
         </a>
     </div>
 
@@ -126,11 +126,11 @@
                                         <div class="mt-2">
                                             @if ($m->type === 'link')
                                                 <a href="{{ $m->file_path }}" target="_blank" rel="noopener noreferrer" class="text-xs text-indigo-600 font-medium hover:underline inline-flex items-center space-x-1">
-                                                    <span>🔗 Buka Tautan Luar</span>
+                                                    <span><span aria-hidden="true">&#8599;</span> Buka Tautan Luar</span>
                                                 </a>
                                             @else
                                                 <a href="{{ asset('storage/' . $m->file_path) }}" target="_blank" class="text-xs text-indigo-600 font-medium hover:underline inline-flex items-center space-x-1">
-                                                    <span>📄 Buka / Unduh Dokumen</span>
+                                                    <span><span aria-hidden="true">&#8250;</span> Buka / Unduh Dokumen</span>
                                                 </a>
                                             @endif
                                         </div>
@@ -212,9 +212,9 @@
                                         <p class="text-sm text-gray-600 mt-1 line-clamp-2">{{ $a->description }}</p>
                                     @endif
                                     <div class="flex flex-wrap items-center gap-3 text-xs text-gray-500 mt-3">
-                                        <span>⏰ Deadline: <strong class="text-gray-700">{{ $a->deadline ? $a->deadline->translatedFormat('d F Y, H:i') : '-' }}</strong></span>
+                                        <span>Deadline: <strong class="text-gray-700">{{ $a->deadline ? $a->deadline->translatedFormat('d F Y, H:i') : '-' }}</strong></span>
                                         <span>&bull;</span>
-                                        <span>📥 Terkumpul: <strong class="text-gray-900">{{ $a->submissions_count }}</strong></span>
+                                        <span>Terkumpul: <strong class="text-gray-900">{{ $a->submissions_count }}</strong></span>
                                         @if ($a->belum_dinilai > 0)
                                             <span class="px-2 py-0.5 rounded text-xs font-semibold bg-amber-100 text-amber-700">
                                                 {{ $a->belum_dinilai }} perlu dinilai
@@ -301,7 +301,7 @@
                                 <div>
                                     <div class="flex items-center justify-between mb-2">
                                         <span class="px-2 py-0.5 rounded text-xs font-semibold bg-indigo-50 text-indigo-700">
-                                            ⏱️ {{ $u->duration_minutes }} Menit
+                                            {{ $u->duration_minutes }} Menit
                                         </span>
                                         <span class="text-xs text-gray-500">
                                             {{ $u->soal_count }} Butir Soal
@@ -335,7 +335,7 @@
                     </div>
                     <a href="{{ route('guru.rombel.export-nilai', $rombel->id) }}"
                        class="inline-flex items-center space-x-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs px-4 py-2 rounded-xl transition shadow-sm">
-                        <span>📥</span>
+                        <span aria-hidden="true">&#8595;</span>
                         <span>Unduh Excel / CSV</span>
                     </a>
                 </div>

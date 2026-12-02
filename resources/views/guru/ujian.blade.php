@@ -18,15 +18,15 @@
                         {{ $ujian->rombel->name }}
                     </span>
                     <span class="px-2.5 py-0.5 rounded text-xs font-semibold bg-emerald-50 text-emerald-700">
-                        ⏱️ {{ $ujian->duration_minutes }} Menit
+                        {{ $ujian->duration_minutes }} Menit
                     </span>
                 </div>
                 <h1 class="text-2xl font-bold text-gray-900 mt-1">{{ $ujian->title }}</h1>
             </div>
             <div class="flex items-center space-x-3 text-xs text-gray-600 bg-gray-50 px-4 py-2.5 rounded-xl border border-gray-100">
-                <span>📝 <strong>{{ $ujian->soal->count() }}</strong> Soal</span>
+                <span><strong>{{ $ujian->soal->count() }}</strong> Soal</span>
                 <span>&bull;</span>
-                <span>✅ <strong>{{ $ujian->hasil_count }}</strong> Siswa Selesai</span>
+                <span><strong>{{ $ujian->hasil_count }}</strong> Siswa Selesai</span>
             </div>
         </div>
     </div>

@@ -72,10 +72,10 @@
                 </div>
 
                 <div class="flex items-center justify-between">
-                    <span class="text-xs text-gray-500">File Jawaban Anda:</span>
-                    <a href="{{ asset('storage/' . $submission->file_path) }}" target="_blank"
+                    <span class="text-xs text-gray-500">Link Jawaban Anda:</span>
+                    <a href="{{ filter_var($submission->file_path, FILTER_VALIDATE_URL) ? $submission->file_path : asset('storage/' . $submission->file_path) }}" target="_blank" rel="noopener noreferrer"
                        class="text-xs text-emerald-600 hover:text-emerald-800 font-semibold underline">
-                        Buka / Unduh File Anda &rarr;
+                        Buka Jawaban Anda &rarr;
                     </a>
                 </div>
 
@@ -105,15 +105,16 @@
                 Tugas ini telah dinilai oleh guru dan tidak dapat dikumpulkan ulang.
             </div>
         @else
-            <form method="POST" action="{{ route('siswa.tugas.kumpul', $assignment->id) }}" enctype="multipart/form-data" class="space-y-4">
+            <form method="POST" action="{{ route('siswa.tugas.kumpul', $assignment->id) }}" class="space-y-4">
                 @csrf
                 <div>
                     <label class="block text-xs font-semibold text-gray-700 mb-1">
-                        {{ $submission ? 'Unggah Ulang File Jawaban Baru' : 'Pilih File Jawaban Tugas' }}
+                        {{ $submission ? 'Perbarui Link Jawaban' : 'Link Jawaban Tugas' }}
                     </label>
-                    <input type="file" name="file" required
-                           class="w-full text-xs text-gray-500 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 border border-gray-300 rounded-xl p-1">
-                    <p class="text-[11px] text-gray-400 mt-1">Format: PDF, Word, PPT, Excel, Gambar, ZIP/RAR. Maksimal 50 MB.</p>
+                    <input type="url" name="link" required value="{{ old('link', $submission && filter_var($submission->file_path, FILTER_VALIDATE_URL) ? $submission->file_path : '') }}"
+                           placeholder="https://drive.google.com/..."
+                           class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                    <p class="text-[11px] text-gray-400 mt-1">Tempel tautan Google Drive atau layanan penyimpanan lain. Pastikan akses tautan sudah dibagikan kepada guru.</p>
                 </div>
 
                 <button type="submit"

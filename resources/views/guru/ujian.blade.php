@@ -5,10 +5,10 @@
 @section('content')
 <div class="space-y-6">
     <div>
-        <a href="{{ route('guru.rombel.show', ['rombel' => $ujian->rombel_id, 'tab' => 'cbt']) }}"
+        <a href="{{ route('guru.rombel.show', ['rombel' => $ujian->rombel_id, 'tab' => 'ulangan']) }}"
            class="text-xs text-indigo-600 font-semibold hover:underline flex items-center space-x-1 mb-2">
             <span>&larr;</span>
-            <span>Kembali ke Ujian CBT {{ $ujian->rombel->name }}</span>
+            <span>Kembali ke Ulangan {{ $ujian->rombel->name }}</span>
         </a>
 
         <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -28,6 +28,35 @@
                 <span>&bull;</span>
                 <span><strong>{{ $ujian->hasil_count }}</strong> Siswa Selesai</span>
             </div>
+        </div>
+    </div>
+
+    @php
+        $jumlahPeserta = $ujian->rombel->students_count;
+        $jumlahBelum = max(0, $jumlahPeserta - $ujian->hasil_count);
+        $persentaseSelesai = $jumlahPeserta > 0 ? min(100, (int) round(($ujian->hasil_count / $jumlahPeserta) * 100)) : 0;
+    @endphp
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl border border-gray-200 p-5">
+            <p class="text-sm text-gray-500">Total Peserta</p>
+            <p class="mt-1 text-2xl font-bold text-gray-900">{{ $jumlahPeserta }}</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-emerald-100 p-5">
+            <p class="text-sm text-gray-500">Sudah Mengerjakan</p>
+            <p class="mt-1 text-2xl font-bold text-emerald-700">{{ $ujian->hasil_count }}</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-amber-100 p-5">
+            <p class="text-sm text-gray-500">Belum Mengerjakan</p>
+            <p class="mt-1 text-2xl font-bold text-amber-700">{{ $jumlahBelum }}</p>
+        </div>
+    </div>
+    <div class="bg-white rounded-2xl border border-gray-200 p-5">
+        <div class="flex items-center justify-between text-sm">
+            <span class="font-semibold text-gray-700">Progres Pengerjaan</span>
+            <span class="text-gray-500">{{ $persentaseSelesai }}%</span>
+        </div>
+        <div class="mt-2 h-2 overflow-hidden rounded-full bg-gray-100" role="progressbar" aria-label="Progres pengerjaan ulangan" aria-valuenow="{{ $persentaseSelesai }}" aria-valuemin="0" aria-valuemax="100">
+            <div class="h-full rounded-full bg-emerald-500" style="width: {{ $persentaseSelesai }}%"></div>
         </div>
     </div>
 

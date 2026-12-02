@@ -316,7 +316,7 @@ async function executeImportSoal() {
             tambahSoal(q);
         });
 
-        var titleInput = document.querySelector('#cbtForm input[name="title"]');
+        var titleInput = document.querySelector('#ulanganForm input[name="title"]');
         if (titleInput && titleInput.value.trim() === '' && payload.title) {
             titleInput.value = payload.title;
         }

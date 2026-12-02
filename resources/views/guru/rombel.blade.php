@@ -39,9 +39,9 @@
            class="py-3 px-1 border-b-2 transition whitespace-nowrap {{ $activeTab === 'tugas' ? 'border-indigo-600 text-indigo-600 font-semibold' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300' }}">
             Tugas ({{ $assignments->count() }})
         </a>
-        <a href="{{ route('guru.rombel.show', ['rombel' => $rombel->id, 'tab' => 'cbt']) }}"
-           class="py-3 px-1 border-b-2 transition whitespace-nowrap {{ $activeTab === 'cbt' ? 'border-indigo-600 text-indigo-600 font-semibold' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300' }}">
-            Ujian CBT ({{ $ujian->count() }})
+        <a href="{{ route('guru.rombel.show', ['rombel' => $rombel->id, 'tab' => 'ulangan']) }}"
+           class="py-3 px-1 border-b-2 transition whitespace-nowrap {{ $activeTab === 'ulangan' ? 'border-indigo-600 text-indigo-600 font-semibold' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300' }}">
+            Ulangan ({{ $ujian->count() }})
         </a>
         <a href="{{ route('guru.rombel.show', ['rombel' => $rombel->id, 'tab' => 'nilai']) }}"
            class="py-3 px-1 border-b-2 transition whitespace-nowrap {{ $activeTab === 'nilai' ? 'border-indigo-600 text-indigo-600 font-semibold' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300' }}">
@@ -236,17 +236,16 @@
         </div>
     @endif
 
-    <!-- TAB 3: CBT / UJIAN -->
-    @if ($activeTab === 'cbt')
+    <!-- TAB 3: ULANGAN -->
+    @if ($activeTab === 'ulangan')
         <div class="space-y-6">
-            <!-- Form Buat CBT Baru -->
             <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
-                <h2 class="text-base font-bold text-gray-900 mb-4">Buat Ujian CBT Baru</h2>
-                <form method="POST" action="{{ route('guru.ujian.store', $rombel->id) }}" class="space-y-5" id="cbtForm">
+                <h2 class="text-base font-bold text-gray-900 mb-4">Buat Ulangan Baru</h2>
+                <form method="POST" action="{{ route('guru.ujian.store', $rombel->id) }}" class="space-y-5" id="ulanganForm">
                     @csrf
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <div class="sm:col-span-2">
-                            <label class="block text-xs font-semibold text-gray-700 mb-1">Judul Ujian CBT</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Judul Ulangan</label>
                             <input type="text" name="title" required value="{{ old('title') }}" placeholder="Contoh: Asesmen Sumatif Bab Zat dan Perubahannya"
                                    class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm">
                         </div>
@@ -255,6 +254,12 @@
                             <label class="block text-xs font-semibold text-gray-700 mb-1">Durasi Pengerjaan (Menit)</label>
                             <input type="number" name="duration_minutes" required value="{{ old('duration_minutes', 60) }}" min="1" max="300"
                                    class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Batas Terakhir Mulai (Opsional)</label>
+                            <input type="datetime-local" name="deadline" value="{{ old('deadline') }}"
+                                   class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm">
+                            <p class="mt-1 text-xs text-gray-500">Siswa tidak dapat memulai ulangan setelah waktu ini. Kosongkan jika tidak ada batas.</p>
                         </div>
                     </div>
 
@@ -281,18 +286,17 @@
                             + Tambah Soal Lagi
                         </button>
                         <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm px-6 py-2.5 rounded-xl transition shadow-sm">
-                            Simpan Ujian CBT
+                            Simpan Ulangan
                         </button>
                     </div>
                 </form>
             </div>
 
-            <!-- List CBT -->
             <div class="space-y-4">
-                <h3 class="text-base font-bold text-gray-900">Ujian CBT Aktif</h3>
+                <h3 class="text-base font-bold text-gray-900">Daftar Ulangan</h3>
                 @if ($ujian->isEmpty())
                     <div class="bg-white rounded-2xl border border-dashed border-gray-300 p-8 text-center text-gray-400">
-                        Belum ada ujian CBT yang dibuat di rombel ini.
+                        Belum ada ulangan yang dibuat di rombel ini.
                     </div>
                 @else
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -308,13 +312,32 @@
                                         </span>
                                     </div>
                                     <h4 class="font-bold text-gray-900 text-lg mb-2">{{ $u->title }}</h4>
+                                    <p class="text-xs text-gray-500">
+                                        Batas mulai:
+                                        <strong class="text-gray-700">{{ $u->deadline ? $u->deadline->translatedFormat('d F Y, H:i') : 'Tidak dibatasi' }}</strong>
+                                    </p>
                                 </div>
-                                <div class="mt-4 pt-3 border-t border-gray-100 text-xs text-gray-500 flex items-center justify-between gap-2">
-                                    <span>Sudah selesai: <strong>{{ $u->hasil_count }} siswa</strong></span>
-                                    <a href="{{ route('guru.ujian.show', $u->id) }}"
-                                       class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 hover:underline">
-                                        Kelola & Import Soal &rarr;
-                                    </a>
+                                @php
+                                    $jumlahPeserta = $students->count();
+                                    $jumlahSelesai = $u->hasil_count;
+                                    $jumlahBelum = max(0, $jumlahPeserta - $jumlahSelesai);
+                                    $persentaseSelesai = $jumlahPeserta > 0 ? min(100, (int) round(($jumlahSelesai / $jumlahPeserta) * 100)) : 0;
+                                @endphp
+                                <div class="mt-4 pt-3 border-t border-gray-100 space-y-3">
+                                    <div class="grid grid-cols-3 gap-2 text-xs text-gray-600">
+                                        <div><span class="block text-gray-400">Total siswa</span><strong class="text-gray-900">{{ $jumlahPeserta }}</strong></div>
+                                        <div><span class="block text-gray-400">Sudah selesai</span><strong class="text-emerald-700">{{ $jumlahSelesai }}</strong></div>
+                                        <div><span class="block text-gray-400">Belum mengerjakan</span><strong class="text-amber-700">{{ $jumlahBelum }}</strong></div>
+                                    </div>
+                                    <div class="h-2 overflow-hidden rounded-full bg-gray-100" role="progressbar" aria-label="Progres pengerjaan ulangan" aria-valuenow="{{ $persentaseSelesai }}" aria-valuemin="0" aria-valuemax="100">
+                                        <div class="h-full rounded-full bg-emerald-500" style="width: {{ $persentaseSelesai }}%"></div>
+                                    </div>
+                                    <div class="flex justify-end">
+                                        <a href="{{ route('guru.ujian.show', $u->id) }}"
+                                           class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 hover:underline">
+                                            Pantau & Kelola &rarr;
+                                        </a>
+                                    </div>
                                 </div>
                             </div>
                         @endforeach
@@ -331,7 +354,7 @@
                 <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4">
                     <div>
                         <h2 class="text-base font-bold text-gray-900">Rekapitulasi Penilaian Siswa</h2>
-                        <p class="text-xs text-gray-500 mt-0.5">Nilai tugas dan skor ujian CBT gabungan per siswa</p>
+                        <p class="text-xs text-gray-500 mt-0.5">Nilai tugas dan skor ulangan gabungan per siswa</p>
                     </div>
                     <a href="{{ route('guru.rombel.export-nilai', $rombel->id) }}"
                        class="inline-flex items-center space-x-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs px-4 py-2 rounded-xl transition shadow-sm">
@@ -358,7 +381,7 @@
                                     @endforeach
                                     @foreach ($ujianList as $u)
                                         <th class="py-3 px-3 text-center min-w-[100px] text-emerald-700 bg-emerald-50/50">
-                                            CBT: {{ $u->title }}
+                                            Ulangan: {{ $u->title }}
                                         </th>
                                     @endforeach
                                 </tr>

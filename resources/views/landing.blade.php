@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PIPAS SPACE - Belajar IPA & IPS bersama Bu Nurul</title>
-    <meta name="description" content="PIPAS SPACE: platform belajar IPA dan IPS bersama Bu Nurul. Materi, tugas, dan ulangan online dalam satu tempat.">
+    <title>PIPAS SPACE - Belajar PIPAS bersama Bu Nurul</title>
+    <meta name="description" content="PIPAS SPACE: platform belajar PIPAS bersama Bu Nurul. Materi, tugas, dan ulangan online dalam satu tempat.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -66,9 +66,9 @@
 
     <div class="relative mx-auto grid max-w-[1120px] items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
         <div>
-            <span class="pill animate-riseIn">Platform belajar IPA &amp; IPS</span>
+            <span class="pill animate-riseIn">Platform belajar PIPAS</span>
             <h1 class="mt-5 font-display text-4xl font-extrabold leading-[1.15] text-ink-900 sm:text-5xl lg:text-[60px]">
-                <span class="block animate-riseIn" style="animation-delay:.1s">Belajar <span class="text-ipa-500">IPA</span> &amp; <span class="text-ips-500">IPS</span></span>
+                <span class="block animate-riseIn" style="animation-delay:.1s">Belajar <span class="text-primary-500">PIPAS</span></span>
                 <span class="block animate-riseIn" style="animation-delay:.2s">jadi lebih
                     <span class="relative inline-block text-primary-500">seru
                         <svg class="squiggle absolute -bottom-2 left-0 w-full" viewBox="0 0 200 14" fill="none" aria-hidden="true"><path class="animate-draw" d="M3 9c30-8 60 4 95-2s60-3 98 0" stroke="#FFB020" stroke-width="4" stroke-linecap="round"/></svg>
@@ -98,11 +98,12 @@
 
         {{-- Mockup ponsel + ikon mengambang --}}
         <div class="relative mx-auto w-full max-w-[420px] animate-pop" style="animation-delay:.3s">
-            <div class="absolute left-0 top-6 grid h-14 w-14 animate-drift place-items-center rounded-full bg-white text-2xl font-bold text-primary-500 shadow-card" aria-hidden="true">A</div>
-            <div class="absolute -right-2 top-16 grid h-14 w-14 animate-drift place-items-center rounded-full bg-white text-2xl font-bold text-ipa-500 shadow-card" style="animation-delay:-3s" aria-hidden="true">P</div>
-            <div class="absolute -left-2 bottom-28 grid h-14 w-14 animate-drift place-items-center rounded-full bg-white text-2xl font-bold text-ips-500 shadow-card" style="animation-delay:-5s" aria-hidden="true">E</div>
-            <div class="absolute -right-3 bottom-20 grid h-14 w-14 animate-drift place-items-center rounded-full bg-white text-2xl font-bold text-accent-400 shadow-card" style="animation-delay:-7s" aria-hidden="true">S</div>
-            <div class="absolute left-1/2 -top-2 hidden h-12 w-12 -translate-x-24 animate-drift place-items-center rounded-full bg-white text-xl font-bold text-primary-500 shadow-card sm:grid" style="animation-delay:-2s" aria-hidden="true">O</div>
+            <div class="pointer-events-none absolute -left-2 top-8 z-10 w-16 animate-drift sm:-left-6 sm:top-10 sm:w-24" style="animation-delay:-2s" aria-hidden="true">
+                <x-mascot src="pipas-mascot-wave.png" label="" class="w-full drop-shadow-lg" />
+            </div>
+            <div class="pointer-events-none absolute -right-2 bottom-4 z-10 w-16 animate-drift sm:-right-6 sm:bottom-8 sm:w-24" style="animation-delay:-5s" aria-hidden="true">
+                <x-mascot src="pipas-mascot-happy.png" label="" class="w-full drop-shadow-lg" />
+            </div>
 
             <div class="mx-auto w-[270px] animate-float rounded-[2.4rem] border-[7px] border-ink-900 bg-white p-3 shadow-2xl">
                 <div class="mx-auto mb-3 h-5 w-24 rounded-full bg-ink-900"></div>
@@ -110,21 +111,18 @@
                     <p class="text-xs opacity-80">Selamat datang di PIPAS SPACE</p>
                     <p class="font-display text-base font-bold leading-snug">Pilih mapel yang ingin kamu pelajari!</p>
                 </div>
-                <div id="subjectPicker" class="mt-3 space-y-2" role="radiogroup" aria-label="Pilih mata pelajaran">
-                    <button type="button" data-subject="ipa" role="radio" aria-checked="true" class="subject-opt flex w-full items-center gap-3 rounded-xl border border-ipa-500 bg-ipa-100 px-3 py-3 text-left transition">
-                        <span class="grid h-7 w-7 place-items-center rounded-md bg-ipa-500 text-xs font-bold text-white">IPA</span><span class="flex-1 text-sm font-semibold text-ink-900">Ilmu Alam</span>
-                        <span class="tick grid h-5 w-5 place-items-center rounded-full bg-ipa-500 text-white"><svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
-                    </button>
-                    <button type="button" data-subject="ips" role="radio" aria-checked="false" class="subject-opt flex w-full items-center gap-3 rounded-xl border border-line bg-white px-3 py-3 text-left transition">
-                        <span class="grid h-7 w-7 place-items-center rounded-md bg-ips-500 text-xs font-bold text-white">IPS</span><span class="flex-1 text-sm font-semibold text-ink-900">Ilmu Sosial</span>
-                        <span class="tick grid h-5 w-5 place-items-center rounded-full border border-line"></span>
-                    </button>
+                <div class="mt-3">
+                    <div class="flex w-full items-center gap-3 rounded-xl border border-primary-500 bg-primary-50 px-3 py-3">
+                        <span class="grid h-9 w-12 place-items-center rounded-md bg-primary-500 text-xs font-bold text-white">PIPAS</span>
+                        <span class="flex-1 text-sm font-semibold text-ink-900">Ilmu Pengetahuan Alam dan Sosial</span>
+                        <span class="grid h-5 w-5 place-items-center rounded-full bg-primary-500 text-white" aria-hidden="true"><svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
+                    </div>
                 </div>
                 <div class="mt-3 flex items-center gap-2 rounded-xl bg-primary-50 p-2.5">
                     <span class="grid h-8 w-8 place-items-center rounded-full bg-white text-sm font-bold text-primary-500">G</span>
                     <p class="text-xs leading-tight">Pengajar<br><strong class="text-ink-900">Bu Nurul</strong></p>
                 </div>
-                <a href="{{ route('register') }}" id="pickerCta" class="mt-3 block rounded-full bg-ipa-500 py-2.5 text-center text-sm font-semibold text-white transition-colors">Lanjut</a>
+                <a href="{{ route('register') }}" class="mt-3 block rounded-full bg-primary-500 py-2.5 text-center text-sm font-semibold text-white transition-colors">Lanjut</a>
             </div>
         </div>
     </div>
@@ -153,7 +151,7 @@
             @php
                 $steps = [
                     ['bg-primary-100', 'text-primary-500', '1', 'Daftar &amp; gabung kelas', 'Buat akun siswa lalu masukkan kode kelas dari Bu Nurul.', 'M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM19 8v6M16 11h6'],
-                    ['bg-accent-100', 'text-accent-400', '2', 'Pelajari materi', 'Baca materi IPA dan IPS berupa file, tautan, atau teks.', 'M12 6.25v13M12 6.25C10.8 5.5 9.2 5 7.5 5S4.2 5.5 3 6.25v13C4.2 18.5 5.8 18 7.5 18s3.3.5 4.5 1.25m0-13C13.2 5.5 14.8 5 16.5 5c1.7 0 3.3.5 4.5 1.25v13c-1.2-.75-2.8-1.25-4.5-1.25s-3.3.5-4.5 1.25'],
+                    ['bg-accent-100', 'text-accent-400', '2', 'Pelajari materi', 'Baca materi PIPAS berupa file, tautan, atau teks.', 'M12 6.25v13M12 6.25C10.8 5.5 9.2 5 7.5 5S4.2 5.5 3 6.25v13C4.2 18.5 5.8 18 7.5 18s3.3.5 4.5 1.25m0-13C13.2 5.5 14.8 5 16.5 5c1.7 0 3.3.5 4.5 1.25v13c-1.2-.75-2.8-1.25-4.5-1.25s-3.3.5-4.5 1.25'],
                     ['bg-[#ECE9FF]', 'text-[#6C5CE7]', '3', 'Kerjakan tugas &amp; ulangan', 'Kumpulkan tugas sebelum tenggat dan ikuti ulangan online.', 'M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11'],
                     ['bg-[#FFE8EC]', 'text-[#E5484D]', '4', 'Lihat nilai', 'Pantau nilai dan catatan dari Bu Nurul kapan saja.', 'M12 15a6 6 0 100-12 6 6 0 000 12zM8.2 13.9L7 22l5-3 5 3-1.2-8.1'],
                 ];
@@ -182,15 +180,16 @@
         <div class="mt-12 grid gap-6 md:grid-cols-3">
             @php
                 $fitur = [
-                    ['1', 'Materi terstruktur', 'Materi dibagikan per kelas dalam bentuk file, tautan, atau teks sehingga mudah dibuka kapan saja.'],
-                    ['2', 'Tugas &amp; penilaian', 'Kumpulkan tugas, tenggat dicek otomatis, lalu terima nilai dan catatan dari Bu Nurul.'],
-                    ['3', 'Ulangan online (CBT)', 'Ulangan dengan timer, penilaian pilihan ganda otomatis, dan pengawasan layar penuh.'],
+                    ['Materi terstruktur', 'Materi dibagikan per kelas dalam bentuk file, tautan, atau teks sehingga mudah dibuka kapan saja.'],
+                    ['Tugas &amp; penilaian', 'Kumpulkan tugas, tenggat dicek otomatis, lalu terima nilai dan catatan dari Bu Nurul.'],
+                    ['Ulangan online', 'Ulangan dengan timer, penilaian pilihan ganda otomatis, dan pengawasan layar penuh.'],
                 ];
+                $mascotImages = ['pipas-mascot-reader.png', 'pipas-mascot-clipboard.png', 'pipas-mascot-runner.png'];
             @endphp
-            @foreach ($fitur as $i => [$ic, $t, $d])
-                <div class="reveal card-soft group bg-gradient-to-b from-primary-50 to-white" style="--d: {{ $i * 0.1 }}s">
-                    <div class="mb-5 grid h-36 place-items-center rounded-2xl bg-white shadow-inner">
-                        <span class="animate-float grid h-16 w-16 place-items-center rounded-2xl bg-primary-500 text-2xl font-bold text-white" style="animation-delay: -{{ $i * 1.5 }}s" aria-hidden="true">{{ $ic }}</span>
+            @foreach ($fitur as $i => [$t, $d])
+                <div class="reveal card-soft group rounded-3xl border border-line bg-gradient-to-b from-primary-50 to-white shadow-sm transition hover:-translate-y-1 hover:shadow-card" style="--d: {{ $i * 0.1 }}s">
+                    <div class="mb-5 grid h-36 place-items-center overflow-hidden rounded-2xl bg-gradient-to-br from-primary-50 to-white">
+                        <x-mascot :src="$mascotImages[$i]" :label="'Maskot PIPAS untuk ' . html_entity_decode(strip_tags($t), ENT_QUOTES, 'UTF-8')" class="w-24 transition-transform duration-300 group-hover:scale-110" />
                     </div>
                     <h3 class="text-center font-display text-lg font-bold text-primary-500">{!! $t !!}</h3>
                     <p class="mt-2 text-center text-sm">{{ $d }}</p>
@@ -203,7 +202,7 @@
             <div class="mx-auto w-[260px] rounded-[2.2rem] border-[7px] border-ink-900 bg-white p-3 shadow-2xl">
                 <div class="mx-auto mb-3 h-5 w-24 rounded-full bg-ink-900"></div>
                 <div class="flex items-center justify-between text-xs font-semibold text-ink-900">
-                    <span>Ulangan IPA</span>
+                    <span>Ulangan PIPAS</span>
                     <span class="rounded-full bg-accent-100 px-2.5 py-1">Waktu <span id="demoTimer">29:59</span></span>
                 </div>
                 <div class="mt-3 h-2 overflow-hidden rounded-full bg-line"><div id="demoBar" class="h-full w-1/3 rounded-full bg-primary-500 transition-all duration-700"></div></div>
@@ -236,27 +235,28 @@
     <div class="mx-auto grid max-w-[1120px] items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
         <div class="reveal relative mx-auto w-full max-w-sm">
             <div class="absolute -left-6 -top-6 h-full w-full rounded-[44%_56%_52%_48%/48%_44%_56%_52%] bg-primary-100"></div>
-            {{-- Ilustrasi sementara: ganti dengan foto asli Bu Nurul --}}
-            <div class="relative grid aspect-square place-items-center overflow-hidden rounded-[44%_56%_52%_48%/48%_44%_56%_52%] bg-white shadow-card">
-                <svg viewBox="0 0 200 200" class="h-[90%] w-[90%]" role="img" aria-label="Ilustrasi Bu Nurul">
-                    <circle cx="100" cy="82" r="34" fill="#F5C9A6"/>
-                    <path d="M64 80c0-26 16-40 36-40s36 14 36 40c-8-12-18-18-36-18s-28 6-36 18z" fill="#3A2A22"/>
-                    <circle cx="88" cy="86" r="3.2" fill="#14213D"/><circle cx="112" cy="86" r="3.2" fill="#14213D"/>
-                    <path d="M90 100q10 9 20 0" stroke="#14213D" stroke-width="3" fill="none" stroke-linecap="round"/>
-                    <path d="M40 200c0-42 26-66 60-66s60 24 60 66z" fill="#2F80ED"/>
-                    <path d="M84 138l16 18 16-18" fill="#fff"/>
-                </svg>
+            <div class="relative grid aspect-[4/5] place-items-end overflow-hidden rounded-[44%_56%_52%_48%/48%_44%_56%_52%] bg-white px-3 pt-3 shadow-card">
+                <img
+                    src="{{ asset('storage/8521f7dc-4d4d-483b-b7a2-b2c1b57819b6.png') }}"
+                    alt="Foto Bu Nurul"
+                    class="h-full w-full object-contain object-bottom"
+                >
             </div>
-            <span class="absolute bottom-3 right-0 rounded-full bg-accent-400 px-4 py-1.5 text-xs font-bold text-ink-900 shadow-card">Guru IPA &amp; IPS</span>
+            <span class="absolute bottom-3 right-0 rounded-full bg-accent-400 px-4 py-1.5 text-xs font-bold text-ink-900 shadow-card">Guru PIPAS</span>
         </div>
         <div class="reveal" style="--d:.15s">
             <span class="pill">Kenalan dulu, yuk</span>
             <h2 class="mt-4 font-display text-3xl font-bold text-ink-900 sm:text-[44px] sm:leading-tight">Halo, saya <span class="text-primary-500">Bu Nurul</span></h2>
-            <p class="mt-5 text-base leading-relaxed">Saya mendampingi kalian belajar <strong class="text-ink-900">IPA</strong> dan <strong class="text-ink-900">IPS</strong> di PIPAS SPACE. Semua materi, tugas, dan ulangan disusun supaya belajar terasa jelas dan menyenangkan.</p>
+            <p class="mt-5 text-base leading-relaxed">Saya mendampingi kalian belajar <strong class="text-ink-900">PIPAS</strong> di PIPAS SPACE. Semua materi, tugas, dan ulangan disusun supaya belajar terasa jelas dan menyenangkan.</p>
+            <p class="mt-4 text-sm text-ink-700">
+                Ada pertanyaan? Hubungi Bu Nurul melalui
+                <a href="https://wa.me/6281804962292" target="_blank" rel="noopener noreferrer" class="font-semibold text-primary-500 hover:underline" aria-label="Hubungi Bu Nurul di WhatsApp">
+                    WhatsApp (+62 818-0496-2292)
+                </a>.
+            </p>
             <p class="mt-3 text-xs text-ink-400">Teks perkenalan ini contoh, silakan disesuaikan oleh Bu Nurul.</p>
             <div class="mt-5 flex flex-wrap gap-2 text-sm font-semibold">
-                <span class="rounded-full bg-ipa-100 px-4 py-1.5 text-ipa-500">IPA</span>
-                <span class="rounded-full bg-ips-100 px-4 py-1.5 text-ips-500">IPS</span>
+                <span class="rounded-full bg-primary-100 px-4 py-1.5 text-primary-500">PIPAS</span>
                 <span class="rounded-full bg-primary-100 px-4 py-1.5 text-primary-500">Pendamping belajar</span>
             </div>
             <a href="{{ route('login') }}" class="btn-primary mt-8">Masuk ke Kelas Bu Nurul</a>
@@ -271,7 +271,7 @@
     <div class="mx-auto grid max-w-[1120px] gap-10 px-4 sm:px-6 md:grid-cols-4">
         <div class="md:col-span-1">
             <p class="font-display text-xl font-extrabold text-ink-900">Pipas<span class="text-primary-500">Space</span></p>
-            <p class="mt-3 text-sm">Platform belajar IPA dan IPS bersama Bu Nurul. Materi, tugas, dan ulangan online dalam satu tempat.</p>
+            <p class="mt-3 text-sm">Platform belajar PIPAS bersama Bu Nurul. Materi, tugas, dan ulangan online dalam satu tempat.</p>
         </div>
         <div>
             <p class="font-display font-bold text-ink-900">Menu</p>

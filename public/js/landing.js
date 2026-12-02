@@ -60,27 +60,6 @@
   }, { threshold: 0.15 });
   $$('.reveal').forEach((el) => io.observe(el));
 
-  // --- Pemilih mapel di mockup ---
-  const cta = $('#pickerCta');
-  const styles = {
-    ipa: { on: ['border-ipa-500', 'bg-ipa-100'], tick: 'bg-ipa-500', cta: 'bg-ipa-500' },
-    ips: { on: ['border-ips-500', 'bg-ips-100'], tick: 'bg-ips-500', cta: 'bg-ips-500' },
-  };
-  const pick = (s) => {
-    $$('.subject-opt').forEach((b) => {
-      const mine = b.dataset.subject === s;
-      b.setAttribute('aria-checked', mine);
-      b.classList.remove('border-ipa-500', 'bg-ipa-100', 'border-ips-500', 'bg-ips-100', 'border-line', 'bg-white');
-      b.classList.add(...(mine ? styles[s].on : ['border-line', 'bg-white']));
-      const tick = $('.tick', b);
-      tick.className = 'tick grid h-5 w-5 place-items-center rounded-full ' + (mine ? styles[s].tick + ' text-white animate-pop' : 'border border-line');
-      tick.innerHTML = mine ? '<svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>' : '';
-    });
-    cta.classList.remove('bg-ipa-500', 'bg-ips-500');
-    cta.classList.add(styles[s].cta);
-  };
-  $$('.subject-opt').forEach((b) => b.addEventListener('click', () => pick(b.dataset.subject)));
-
   // --- Demo ulangan: timer, progres, pilih jawaban ---
   const timer = $('#demoTimer'), bar = $('#demoBar');
   if (timer && !reduce) {

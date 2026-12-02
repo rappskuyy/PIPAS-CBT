@@ -45,7 +45,7 @@ class GuruController extends Controller
             ->limit(8)
             ->get();
 
-        // Aktivitas pengerjaan ujian terbaru siswa
+        // Aktivitas pengerjaan ulangan terbaru siswa
         $ujianIds = Ujian::whereIn('rombel_id', $rombelIds)->pluck('id');
         $aktivitasUjian = HasilUjian::whereIn('ujian_id', $ujianIds)
             ->with([
@@ -216,6 +216,7 @@ class GuruController extends Controller
         $data = $request->validate([
             'title' => 'required|string|max:255',
             'duration_minutes' => 'required|integer|min:1|max:300',
+            'deadline' => 'nullable|date|after:now',
             'questions' => 'required|array|min:1',
             'questions.*.question' => 'required|string',
             'questions.*.type' => 'required|in:mc,essay',
@@ -227,20 +228,24 @@ class GuruController extends Controller
             $ujian = $rombel->ujian()->create([
                 'title' => $data['title'],
                 'duration_minutes' => $data['duration_minutes'],
+                'deadline' => $data['deadline'] ?? null,
             ]);
 
             $this->createSoalForUjian($ujian, $data['questions']);
         });
 
-        return redirect()->route('guru.rombel.show', ['rombel' => $rombel->id, 'tab' => 'cbt'])
-            ->with('success', 'Ujian CBT baru berhasil dibuat.');
+        return redirect()->route('guru.rombel.show', ['rombel' => $rombel->id, 'tab' => 'ulangan'])
+            ->with('success', 'Ulangan baru berhasil dibuat.');
     }
 
     public function showUjian(Ujian $ujian)
     {
         abort_unless($ujian->rombel->teacher_id === Auth::id(), 403);
 
-        $ujian->load(['rombel', 'soal'])->loadCount('hasil');
+        $ujian->load([
+            'rombel' => fn ($query) => $query->withCount('students'),
+            'soal',
+        ])->loadCount('hasil');
 
         return view('guru.ujian', compact('ujian'));
     }

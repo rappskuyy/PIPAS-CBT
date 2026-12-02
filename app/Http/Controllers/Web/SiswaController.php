@@ -103,13 +103,11 @@ class SiswaController extends Controller
             return back()->with('error', 'Tugas ini sudah dinilai oleh guru dan tidak dapat dikumpulkan ulang.');
         }
 
-        $request->validate([
-            'file' => 'required|file|max:51200|mimes:pdf,doc,docx,ppt,pptx,xls,xlsx,jpg,jpeg,png,webp,zip,rar,txt',
+        $data = $request->validate([
+            'link' => 'required|url|max:255',
         ]);
 
-        $filePath = $request->file('file')->store('pengumpulan', 'public');
-
-        if ($lama && $lama->file_path) {
+        if ($lama && $lama->file_path && ! filter_var($lama->file_path, FILTER_VALIDATE_URL)) {
             Storage::disk('public')->delete($lama->file_path);
         }
 
@@ -119,14 +117,15 @@ class SiswaController extends Controller
         Submission::updateOrCreate(
             ['assignment_id' => $assignment->id, 'student_id' => $user->id],
             [
-                'file_path' => $filePath,
+                'file_path' => $data['link'],
                 'submitted_at' => $now,
                 'status' => $status,
             ]
         );
 
         $statusText = $status === 'late' ? ' (Terlambat)' : ' (Tepat Waktu)';
-        return back()->with('success', 'Jawaban tugas Anda berhasil diunggah' . $statusText . '!');
+
+        return back()->with('success', 'Link jawaban tugas Anda berhasil dikirim'.$statusText.'!');
     }
 
     public function kerjakanUjian(Ujian $ujian)
@@ -140,13 +139,18 @@ class SiswaController extends Controller
             ->first();
 
         if ($sudah) {
-            return redirect()->route('siswa.rombel.show', ['rombel' => $rombel->id, 'tab' => 'cbt'])
+            return redirect()->route('siswa.rombel.show', ['rombel' => $rombel->id, 'tab' => 'ulangan'])
                 ->with('info', "Anda sudah mengerjakan ujian ini dengan nilai: {$sudah->score}.");
+        }
+
+        if ($ujian->deadline && now()->greaterThan($ujian->deadline)) {
+            return redirect()->route('siswa.rombel.show', ['rombel' => $rombel->id, 'tab' => 'ulangan'])
+                ->with('error', 'Batas terakhir untuk mulai ulangan ini sudah lewat.');
         }
 
         $soal = $ujian->soal()->get(['id', 'question', 'type', 'options']);
 
-        return view('siswa.cbt', compact('ujian', 'rombel', 'soal'));
+        return view('siswa.ujian', compact('ujian', 'rombel', 'soal'));
     }
 
     public function kumpulUjian(Ujian $ujian, Request $request)
@@ -160,12 +164,17 @@ class SiswaController extends Controller
             ->first();
 
         if ($sudah) {
-            return redirect()->route('siswa.rombel.show', ['rombel' => $rombel->id, 'tab' => 'cbt'])
+            return redirect()->route('siswa.rombel.show', ['rombel' => $rombel->id, 'tab' => 'ulangan'])
                 ->with('info', 'Jawaban ujian Anda sudah terekam sebelumnya.');
         }
 
-        $answers = $request->input('answers', []);
-        $violations = (int) $request->input('violations_count', 0);
+        $data = $request->validate([
+            'answers' => 'nullable|array',
+            'violations_count' => 'nullable|integer|min:0|max:65535',
+        ]);
+
+        $answers = $data['answers'] ?? [];
+        $violations = (int) ($data['violations_count'] ?? 0);
 
         // Auto scoring untuk pilihan ganda (mc)
         $pgList = $ujian->soal()->where('type', 'mc')->get();
@@ -185,12 +194,13 @@ class SiswaController extends Controller
             'answers' => $answers,
             'score' => $skor,
             'violations_count' => $violations,
+            'notes' => $violations > 3 ? 'Dikumpulkan otomatis setelah melewati batas 3 pelanggaran.' : null,
             'submitted_at' => now(),
         ]);
 
-        $scoreMsg = $skor !== null ? " Nilai otomatis: {$skor} ({$benar} dari {$pgList->count()} benar)." : "";
+        $scoreMsg = $skor !== null ? " Nilai otomatis: {$skor} ({$benar} dari {$pgList->count()} benar)." : '';
 
-        return redirect()->route('siswa.rombel.show', ['rombel' => $rombel->id, 'tab' => 'cbt'])
-            ->with('success', "Ujian '{$ujian->title}' berhasil diselesaikan dan dikumpulkan!" . $scoreMsg);
+        return redirect()->route('siswa.rombel.show', ['rombel' => $rombel->id, 'tab' => 'ulangan'])
+            ->with('success', "Ujian '{$ujian->title}' berhasil diselesaikan dan dikumpulkan!".$scoreMsg);
     }
 }

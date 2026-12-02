@@ -33,9 +33,9 @@
            class="py-3 px-1 border-b-2 transition whitespace-nowrap {{ $activeTab === 'tugas' ? 'border-emerald-600 text-emerald-600 font-semibold' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300' }}">
             Tugas & Pengumpulan ({{ $assignments->count() }})
         </a>
-        <a href="{{ route('siswa.rombel.show', ['rombel' => $rombel->id, 'tab' => 'cbt']) }}"
-           class="py-3 px-1 border-b-2 transition whitespace-nowrap {{ $activeTab === 'cbt' ? 'border-emerald-600 text-emerald-600 font-semibold' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300' }}">
-            Ujian CBT ({{ $ujian->count() }})
+        <a href="{{ route('siswa.rombel.show', ['rombel' => $rombel->id, 'tab' => 'ulangan']) }}"
+           class="py-3 px-1 border-b-2 transition whitespace-nowrap {{ $activeTab === 'ulangan' ? 'border-emerald-600 text-emerald-600 font-semibold' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300' }}">
+            Ulangan ({{ $ujian->count() }})
         </a>
     </div>
 
@@ -143,19 +143,20 @@
         </div>
     @endif
 
-    <!-- TAB 3: CBT / UJIAN -->
-    @if ($activeTab === 'cbt')
+    <!-- TAB 3: ULANGAN -->
+    @if ($activeTab === 'ulangan')
         <div class="space-y-4">
-            <h2 class="text-base font-bold text-gray-900">Ujian Online CBT</h2>
+            <h2 class="text-base font-bold text-gray-900">Ulangan Online</h2>
             @if ($ujian->isEmpty())
                 <div class="bg-white rounded-2xl border border-dashed border-gray-300 p-8 text-center text-gray-400 text-sm">
-                    Belum ada jadwal ujian CBT di kelas ini.
+                    Belum ada jadwal ulangan di kelas ini.
                 </div>
             @else
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     @foreach ($ujian as $u)
                         @php
                             $hasil = $u->hasil->first();
+                            $batasMulaiLewat = $u->deadline && now()->greaterThan($u->deadline);
                         @endphp
                         <div class="bg-white rounded-2xl border border-gray-200 p-5 flex flex-col justify-between hover:border-emerald-300 transition">
                             <div>
@@ -168,6 +169,11 @@
                                     </span>
                                 </div>
                                 <h3 class="font-bold text-gray-900 text-lg mb-2">{{ $u->title }}</h3>
+                                @if ($u->deadline)
+                                    <p class="text-xs text-gray-500">Batas terakhir mulai: <strong class="{{ $batasMulaiLewat ? 'text-rose-600' : 'text-gray-700' }}">{{ $u->deadline->translatedFormat('d F Y, H:i') }}</strong></p>
+                                @else
+                                    <p class="text-xs text-gray-500">Tidak ada batas waktu mulai.</p>
+                                @endif
                             </div>
 
                             <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between">
@@ -183,11 +189,17 @@
                                     </span>
                                 @else
                                     <span class="text-xs text-gray-500">Belum dikerjakan</span>
+                                    @if ($batasMulaiLewat)
+                                        <span class="px-3 py-1.5 rounded-xl bg-gray-100 text-gray-500 text-xs font-medium">
+                                            Waktu Mulai Berakhir
+                                        </span>
+                                    @else
                                     <a href="{{ route('siswa.ujian.kerjakan', $u->id) }}"
                                        onclick="return confirm('Apakah Anda yakin ingin memulai ujian sekarang? Timer akan langsung berjalan!')"
                                        class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs px-4 py-2 rounded-xl transition shadow-sm">
-                                        Mulai CBT &rarr;
+                                        Mulai Ulangan &rarr;
                                     </a>
+                                    @endif
                                 @endif
                             </div>
                         </div>

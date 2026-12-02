@@ -43,7 +43,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/tugas/{assignment}', [GuruController::class, 'showTugas'])->name('tugas.show');
         Route::put('/pengumpulan/{submission}/nilai', [GuruController::class, 'nilaiSubmission'])->name('submission.nilai');
 
-        // CBT / Ujian
+        // Ulangan
         Route::post('/rombel/{rombel}/ujian', [GuruController::class, 'storeUjian'])->name('ujian.store');
         Route::get('/ujian/{ujian}', [GuruController::class, 'showUjian'])->name('ujian.show');
         Route::post('/ujian/{ujian}/soal', [GuruController::class, 'storeSoalUjian'])->name('ujian.soal.store');
@@ -65,7 +65,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/tugas/{assignment}', [SiswaController::class, 'showTugas'])->name('tugas.show');
         Route::post('/tugas/{assignment}/kumpul', [SiswaController::class, 'kumpulTugas'])->name('tugas.kumpul');
 
-        // CBT / Ujian
+        // Ulangan
         Route::get('/ujian/{ujian}/kerjakan', [SiswaController::class, 'kerjakanUjian'])->name('ujian.kerjakan');
         Route::post('/ujian/{ujian}/kumpul', [SiswaController::class, 'kumpulUjian'])->name('ujian.kumpul');
     });

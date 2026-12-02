@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'PipasSpace') - CBT & Pembelajaran PIPAS</title>
+    <title>@yield('title', 'PipasSpace') - Pembelajaran PIPAS</title>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col font-sans antialiased">
@@ -102,7 +102,7 @@
 
     <!-- Footer -->
     <footer class="bg-white border-t border-gray-200 py-6 text-center text-xs text-gray-500 mt-auto">
-        <p>&copy; {{ date('Y') }} PipasSpace - Sistem Pembelajaran & CBT PIPAS. Dibuat dengan Laravel Blade & Tailwind CSS.</p>
+        <p>&copy; {{ date('Y') }} PipasSpace - Sistem Pembelajaran PIPAS. Dibuat dengan Laravel Blade & Tailwind CSS.</p>
     </footer>
 
     @stack('scripts')

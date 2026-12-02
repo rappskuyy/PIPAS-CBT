@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\HasilUjian;
 use App\Models\Rombel;
 use App\Models\SoalUjian;
 use App\Models\Ujian;
@@ -51,18 +52,96 @@ class SoalImportTest extends TestCase
             .'%%EOF';
     }
 
-    public function test_guru_can_see_import_panel_on_cbt_tab(): void
+    public function test_guru_can_see_import_panel_on_ulangan_tab(): void
     {
         $guru = $this->createGuru();
         $rombel = $this->createRombelForGuru($guru);
 
-        $response = $this->actingAs($guru)->get(route('guru.rombel.show', ['rombel' => $rombel->id, 'tab' => 'cbt']));
+        $response = $this->actingAs($guru)->get(route('guru.rombel.show', ['rombel' => $rombel->id, 'tab' => 'ulangan']));
 
         $response->assertOk();
         $response->assertSee('Import Soal Otomatis');
         $response->assertSee('Dari PDF');
         $response->assertSee('Dari Spreadsheet');
         $response->assertSee('Dari Google Form');
+    }
+
+    public function test_guru_can_create_ulangan_with_a_start_deadline(): void
+    {
+        $guru = $this->createGuru();
+        $rombel = $this->createRombelForGuru($guru);
+        $deadline = now()->addHour()->startOfMinute();
+
+        $this->actingAs($guru)
+            ->post(route('guru.ujian.store', $rombel->id), [
+                'title' => 'Ulangan Materi Zat',
+                'duration_minutes' => 45,
+                'deadline' => $deadline->format('Y-m-d\TH:i'),
+                'questions' => [
+                    [
+                        'question' => 'Apa yang dimaksud dengan zat?',
+                        'type' => 'mc',
+                        'options' => ['Materi', 'Energi'],
+                        'correct_answer' => 'A',
+                    ],
+                ],
+            ])
+            ->assertRedirect(route('guru.rombel.show', ['rombel' => $rombel->id, 'tab' => 'ulangan']));
+
+        $ujian = Ujian::where('title', 'Ulangan Materi Zat')->firstOrFail();
+
+        $this->assertTrue($ujian->deadline->equalTo($deadline));
+    }
+
+    public function test_siswa_cannot_start_ulangan_after_its_deadline(): void
+    {
+        $siswa = User::factory()->create(['role' => 'siswa']);
+        $rombel = $this->createRombelForGuru($this->createGuru());
+        $rombel->students()->attach($siswa->id);
+        $ujian = Ujian::create([
+            'rombel_id' => $rombel->id,
+            'title' => 'Ulangan yang Sudah Ditutup',
+            'duration_minutes' => 45,
+            'deadline' => now()->subMinute(),
+        ]);
+
+        $this->actingAs($siswa)
+            ->get(route('siswa.rombel.show', ['rombel' => $rombel->id, 'tab' => 'ulangan']))
+            ->assertOk()
+            ->assertSee('Waktu Mulai Berakhir')
+            ->assertDontSee('Mulai Ulangan');
+
+        $this->get(route('siswa.ujian.kerjakan', $ujian->id))
+            ->assertRedirect(route('siswa.rombel.show', ['rombel' => $rombel->id, 'tab' => 'ulangan']))
+            ->assertSessionHas('error');
+    }
+
+    public function test_guru_can_monitor_ulangan_completion_counts(): void
+    {
+        $guru = $this->createGuru();
+        $rombel = $this->createRombelForGuru($guru);
+        $siswaSelesai = User::factory()->create(['role' => 'siswa']);
+        $siswaBelum = User::factory()->create(['role' => 'siswa']);
+        $rombel->students()->attach([$siswaSelesai->id, $siswaBelum->id]);
+        $ujian = Ujian::create([
+            'rombel_id' => $rombel->id,
+            'title' => 'Ulangan Pemantauan',
+            'duration_minutes' => 45,
+        ]);
+        HasilUjian::create([
+            'ujian_id' => $ujian->id,
+            'student_id' => $siswaSelesai->id,
+            'answers' => [],
+            'submitted_at' => now(),
+        ]);
+
+        $this->actingAs($guru)
+            ->get(route('guru.ujian.show', $ujian->id))
+            ->assertOk()
+            ->assertSee('Total Peserta')
+            ->assertSee('Sudah Mengerjakan')
+            ->assertSee('Belum Mengerjakan')
+            ->assertSee('Progres Pengerjaan');
     }
 
     public function test_siswa_cannot_access_import_preview_or_template(): void

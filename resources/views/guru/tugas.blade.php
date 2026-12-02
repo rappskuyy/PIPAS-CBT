@@ -78,13 +78,13 @@
                             </div>
                         </div>
 
-                        <!-- Download File -->
+                        <!-- Submission link -->
                         @if ($s->file_path)
                             <div class="mb-3">
-                                <a href="{{ asset('storage/' . $s->file_path) }}" target="_blank"
+                                <a href="{{ filter_var($s->file_path, FILTER_VALIDATE_URL) ? $s->file_path : asset('storage/' . $s->file_path) }}" target="_blank" rel="noopener noreferrer"
                                    class="inline-flex items-center space-x-1.5 text-xs text-indigo-600 hover:text-indigo-800 font-semibold bg-white border border-gray-200 hover:border-indigo-300 px-3 py-1.5 rounded-lg shadow-2xs transition">
                                     <span aria-hidden="true">&#8250;</span>
-                                    <span>Buka / Unduh File Jawaban Siswa</span>
+                                    <span>Buka Link Jawaban Siswa</span>
                                 </a>
                             </div>
                         @endif
